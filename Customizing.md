@@ -16,7 +16,8 @@ All scripts are in `media\sources\$OEM$\$$\Setup\Scripts\`. After any change:
 | `ApplicationsInstaller.ps1` | first logon | the app checklist |
 | `InstallOffice.ps1` | when Office is picked | Office 2024 via the Office Deployment Tool and `Office\office.xml` |
 | `DefaultSettings.ps1` | first logon | applies the computer name, UAC, power plan (no hibernate), firewall, IPv6 off, OneDrive/Teams/Outlook suppression, services, Terminal as admin, deletes Windows.old |
-| `WindowsUpdate.ps1` | first logon | installs updates |
+| `MakerDrivers.ps1` | first logon | Dell, Lenovo or HP: installs the maker's driver tool (Dell Command Update, Lenovo System Update, HP Image Assistant), installs drivers only (never BIOS or firmware), then removes the tool. Other makers are skipped. Set `$RemoveToolAfter = $false` to keep the tool; run it with `-WhatIf` to see what it would do |
+| `WindowsUpdate.ps1` | first logon | installs updates, including drivers |
 | `CheckForErrors.ps1` | last | writes BuildResults.txt from every log |
 
 ## Add an app

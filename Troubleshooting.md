@@ -16,6 +16,9 @@
 | Office `0-2048` "couldn't find the specified configuration file" | Office setup elevated itself; `InstallOffice.ps1` avoids this by starting it elevated |
 | "Windows could not parse or process unattend answer file ... A component or setting specified in the answer file does not exist" (network install) | Setup run from a share is strict; rebuild the network files with `Build-PxeFiles.ps1` |
 | Network install: "Could not reach \\server\share" | no driver for the network card in Windows PE, or the share/password is wrong |
+| BuildResults lists devices under **Drivers** | Windows Update and the maker's tool had no driver for them. Search the hardware ID shown, or the motherboard model on a home-built PC, on the maker's support site. Devices that only "finish installing after the restart" are fine |
+| Dell Command Update exit 5 in `MakerDrivers.log` | it wanted a restart first. After the build, run `C:\Windows\Setup\Scripts\MakerDrivers.ps1` again as administrator |
+| HP Image Assistant "does not support this model" | HPIA covers HP business models (EliteBook, ProBook, Z); consumer HPs get their drivers from Windows Update |
 | Every app skipped, winget "not found" | someone copied winget.exe into System32. Remove it; the scripts use the winget that ships with Windows |
 
 ## Command prompt during Setup

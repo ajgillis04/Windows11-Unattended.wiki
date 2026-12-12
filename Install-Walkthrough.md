@@ -30,13 +30,15 @@ preinstalled Store apps):
 
 After it, the scripts run one after another and show their progress: Wi-Fi, time zone, removing the
 preinstalled Store apps and some optional features, Start pins, your apps, default settings,
-then Windows Update.
+drivers from the PC maker, then Windows Update.
 
 ![Progress](https://raw.githubusercontent.com/ajgillis04/Windows11-Unattended/main/docs/images/progress.png)
 
 ## 5. Build results
-`BuildResults.txt` opens with each step's error count and the apps installed. **Closing Notepad
-restarts the PC**, and the computer name takes effect.
+`BuildResults.txt` opens with each step's error count, the apps installed, and a **Drivers**
+section: the make, model and motherboard, and any device still without a working driver, with the
+hardware ID to search for (e.g. `PCI\VEN_8086&DEV_43E8`). **Closing Notepad restarts the PC**, and
+the computer name takes effect.
 
 ![Build results](https://raw.githubusercontent.com/ajgillis04/Windows11-Unattended/main/docs/images/buildresults.png)
 
