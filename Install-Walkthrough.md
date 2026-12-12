@@ -9,9 +9,12 @@ A console asks for the computer name. Type it and press Enter (it applies after 
 ![Computer name](https://raw.githubusercontent.com/ajgillis04/Windows11-Unattended/main/docs/images/name-prompt.png)
 
 ## 2. Local account
-Windows Setup may offer to install updates first: **Update later** is fine, the build runs
-Windows Update at the end anyway. Then it asks who's going to use the PC. There are no Microsoft account pages: type a user name,
+Setup asks who's going to use the PC. There are no Microsoft account pages: type a user name,
 then a password and the security questions.
+
+Setup may then offer to install updates (about 15 minutes). **Update later** is fine, the build
+runs Windows Update at the end anyway. If you let it update, the PC restarts to the sign-in
+screen: sign in with the account you just made and the build carries on.
 
 ![Local account](https://raw.githubusercontent.com/ajgillis04/Windows11-Unattended/main/docs/images/oobe-account.png)
 
@@ -39,6 +42,11 @@ drivers from the PC maker, then Windows Update.
 section: the make, model and motherboard, and any device still without a working driver, with the
 hardware ID to search for (e.g. `PCI\VEN_8086&DEV_43E8`). **Closing Notepad restarts the PC**, and
 the computer name takes effect.
+
+After the restart, one more Windows Update pass runs by itself in the background (Windows almost
+always has a second batch once the first is in). It never restarts the PC on its own, and when
+it's done it adds an **After the restart** section to the end of `BuildResults.txt`: what it
+installed, whether one more restart is needed, and any device still without a driver.
 
 ![Build results](https://raw.githubusercontent.com/ajgillis04/Windows11-Unattended/main/docs/images/buildresults.png)
 

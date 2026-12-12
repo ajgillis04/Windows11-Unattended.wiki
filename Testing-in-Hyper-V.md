@@ -21,8 +21,14 @@ For testing over SSH or from a script:
 ```powershell
 tools\VmCtl.ps1 -VMName Win11-Unattend-Test -Shot              # screenshot to C:\temp\vmtest\screen.png
 tools\VmCtl.ps1 -VMName Win11-Unattend-Test -Text "PC-TEST" -Key 13   # type and press Enter
+tools\VmCtl.ps1 -VMName Win11-Unattend-Test -Click 819,631        # left-click (e.g. Skip on the app checklist)
 tools\vmkeys.ps1 -VMName Win11-Unattend-Test -ShiftF10         # command prompt during Setup
 ```
+At the disk page, Alt+N is Next. `TypeKey` can't send a combination; use the keyboard's
+`PressKey` (18 = Alt), `TypeKey` (78 = N), `ReleaseKey` (18). Pressing Space to boot from the
+DVD for too long lands on the Support link at the disk page; Enter closes it.
+The app checklist doesn't get keyboard input this way (the console has the focus), so click
+its buttons with `-Click` (Skip is at about 819,631 on a 1024x768 screen).
 
 ## A good run
 1. Stops at the disk page.
@@ -31,6 +37,8 @@ tools\vmkeys.ps1 -VMName Win11-Unattend-Test -ShiftF10         # command prompt 
 4. App checklist, apps (and Office) install.
 5. BuildResults shows **0 errors** and an Applications section.
 6. After the restart the computer has the name you typed (`nbtstat -A <ip>`, or `hostname` in the VM).
+7. A few minutes after the restart, BuildResults gets an **After the restart** section, and
+   `manage-bde -status C:` shows the drive Fully Decrypted.
 
 ## Testing the network install
 The VM needs to reach your PXE server, which the Default Switch (NAT) can't. Use an

@@ -7,7 +7,7 @@ All scripts are in `media\sources\$OEM$\$$\Setup\Scripts\`. After any change:
 | Script | When | What |
 |---|---|---|
 | `SetupIdentity.ps1` | specialize pass | asks for the computer name |
-| `Specialize.ps1` | specialize pass | privacy policies (widgets, telemetry, advertising ID, location, Delivery Optimization), OneDrive setup and Teams/Outlook auto-installs off, upgrades on unsupported hardware allowed |
+| `Specialize.ps1` | specialize pass | privacy policies (widgets, telemetry, advertising ID, location, Delivery Optimization), OneDrive setup and Teams/Outlook auto-installs off, upgrades on unsupported hardware allowed, automatic BitLocker drive encryption off (`PreventDeviceEncryption`) |
 | `CustomScripts.ps1` | first logon | Wi-Fi profile, then runs the scripts below in order and opens BuildResults |
 | `SetTimeZone.ps1` | first logon | time zone from your settings |
 | `RemovePackages.ps1` | first logon | removes preinstalled Store apps (`$PackagesToRemove`) |
@@ -15,10 +15,16 @@ All scripts are in `media\sources\$OEM$\$$\Setup\Scripts\`. After any change:
 | `SetStartPins.ps1` | first logon | Start menu pins (Terminal, Notepad, Calculator) |
 | `ApplicationsInstaller.ps1` | first logon | the app checklist |
 | `InstallOffice.ps1` | when Office is picked | Office 2024 via the Office Deployment Tool and `Office\office.xml` |
-| `DefaultSettings.ps1` | first logon | applies the computer name, UAC, power plan (no hibernate), firewall, IPv6 off, OneDrive/Teams/Outlook suppression, services, Terminal as admin, deletes Windows.old |
+| `DefaultSettings.ps1` | first logon | applies the computer name, UAC, power plan (no hibernate), firewall, IPv6 off, OneDrive/Teams/Outlook suppression, services, Terminal as admin, deletes Windows.old, and turns BitLocker off if the drive got encrypted anyway |
 | `MakerDrivers.ps1` | first logon | Dell, Lenovo or HP: installs the maker's driver tool (Dell Command Update, Lenovo System Update, HP Image Assistant), installs drivers only (never BIOS or firmware), then removes the tool. Other makers are skipped. Set `$RemoveToolAfter = $false` to keep the tool; run it with `-WhatIf` to see what it would do |
 | `WindowsUpdate.ps1` | first logon | installs updates, including drivers |
-| `CheckForErrors.ps1` | last | writes BuildResults.txt from every log |
+| `CheckForErrors.ps1` | last | writes BuildResults.txt from every log, schedules `PostRestartUpdate.ps1`, then restarts when Notepad closes |
+| `PostRestartUpdate.ps1` | once, after the restart | a one-time startup task (SYSTEM): up to 3 more rounds of Windows Update (drivers too), never restarts the PC itself, adds an "After the restart" section to BuildResults, then deletes its task |
+
+## Want BitLocker on?
+Remove the `PreventDeviceEncryption` line from `Specialize.ps1` and the decrypt block from
+`DefaultSettings.ps1`, then turn it on after the build and save the recovery key somewhere
+safe (a Microsoft account, a printout, a password manager).
 
 ## Add an app
 Add a line to `$ApplicationList` in `ApplicationsInstaller.ps1`:

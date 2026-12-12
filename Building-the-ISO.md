@@ -9,12 +9,18 @@ It takes 5 to 15 minutes (most of it copying 9 GB). What it does:
 1. Copies the stock ISO into `build\Windows 11` (fresh every time, so nothing old lingers).
 2. Lays `media\` over it: `autounattend.xml`, `ReadmeWin11.txt` and `sources\$OEM$\$$\Setup\Scripts`.
    Setup copies `$OEM$\$$` to `C:\Windows`, which is how the scripts get onto the new PC.
+   It also downloads the current Office Deployment Tool from Microsoft into the media (signature
+   checked), so the offline copy is never stale. `OfficeSetupExe` is used only if that fails.
 3. Fills in the `{{PLACEHOLDERS}}` from `settings.local.psd1` (keys, time zone, Wi-Fi) in the
    build copy only. It stops if any placeholder is left.
 4. Runs `oscdimg` to make a bootable ISO (BIOS and UEFI) at `OutputIso`.
 
 `build\Windows 11` is also what the [USB stick](Install-from-USB) and the
-[network install](Network-Install-PXE) are made from.
+[network install](Network-Install-PXE) are made from. After testing,
+[Publish-Build.ps1](Publishing) copies it to all of them.
+
+The work folder and ISO can live anywhere (full paths are fine in the settings). Put them on an
+SSD: a build takes about 1.5 minutes on NVMe and much longer on a hard drive.
 
 ## Changing a script
 Edit the file under `media\`, rebuild, [test in Hyper-V](Testing-in-Hyper-V), commit.

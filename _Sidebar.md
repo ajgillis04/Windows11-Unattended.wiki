@@ -12,5 +12,6 @@
 **Maintain**
 - [Customizing](Customizing)
 - [Testing in Hyper-V](Testing-in-Hyper-V)
+- [Publishing](Publishing)
 - [New Windows release](Updating-to-a-New-Release)
 - [Troubleshooting](Troubleshooting)

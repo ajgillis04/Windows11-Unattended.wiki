@@ -13,10 +13,9 @@ About once a year, when a new feature update (25H2, 26H2, ...) comes out.
      `HideOnlineAccountScreens` settings in `autounattend.xml`).
 4. **Build**: `powershell -ExecutionPolicy Bypass -File tools\Build-Win11Iso.ps1` (elevated).
 5. **Test** a full run in [Hyper-V](Testing-in-Hyper-V).
-6. **Publish**:
-   - USB stick: [re-make it](Install-from-USB).
-   - Network install: `tools\Build-PxeFiles.ps1`, then copy `build\pxe\tftp` and
-     `build\Windows 11` (+ the two answer files) to the PXE server. See
-     [Network install](Network-Install-PXE).
-   - Anywhere else you keep a copy (a file share for re-running scripts, for example).
+6. **Publish**: `tools\Publish-Build.ps1` (elevated) updates the USB stick, the NAS copy and the
+   network-install server, copying only what changed. See [Publishing](Publishing).
+   Without it: [re-make the stick](Install-from-USB), and for the network install run
+   `tools\Build-PxeFiles.ps1` and copy `build\pxe\tftp`, `build\Windows 11` and the two answer
+   files to the PXE server ([Network install](Network-Install-PXE)).
 7. **Commit** any script changes.

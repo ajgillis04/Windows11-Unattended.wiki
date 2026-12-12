@@ -33,7 +33,8 @@ It writes `build\pxe`:
 | `autounattend-wipe.xml` | the same plus "partition disk 0", used only for one blank disk |
 
 Copy `build\pxe\tftp` to the container's TFTP folder, and `build\Windows 11` plus the two
-answer files to the SMB share.
+answer files to the SMB share. Or let [Publish-Build.ps1](Publishing) `-Target Pxe` do both
+(it runs `Build-PxeFiles.ps1` first and copies only what changed).
 
 ## On each PC (once)
 In the firmware setup, turn on **network boot** (called "PXE", "Network Stack" or "UEFI

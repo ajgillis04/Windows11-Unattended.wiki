@@ -24,6 +24,10 @@ robocopy "build\Windows 11" $d\ /E /XF install.wim /NFL /NDL
 dism /Split-Image /ImageFile:"build\Windows 11\sources\install.wim" /SWMFile:$d\sources\install.swm /FileSize:3800
 ```
 
+**Updating a stick you already made:** `tools\Publish-Build.ps1 -Target Usb` finds it by its label
+(`PublishUsbLabel`), copies only the changed files, and re-splits `install.wim` only when it
+changed. See [Publishing](Publishing).
+
 **Or with [Rufus](https://rufus.ie):** device = the stick, boot selection = your built ISO,
 partition scheme GPT. If Rufus offers its own Windows tweaks, say no: the answer file does it.
 

@@ -13,14 +13,14 @@ cd Windows11-Unattended
 |---|---|---|
 | Windows 11 ISO | <https://www.microsoft.com/software-download/windows11> ("Download Windows 11 Disk Image (ISO)") | `iso\` |
 | `oscdimg.exe` | [Windows ADK](https://learn.microsoft.com/windows-hardware/get-started/adk-install), install only "Deployment Tools", then copy `C:\Program Files (x86)\Windows Kits\10\Assessment and Deployment Kit\Deployment Tools\amd64\Oscdimg\oscdimg.exe` | `tools\` |
-| Office Deployment Tool (optional) | <https://www.microsoft.com/download/details.aspx?id=49117> | anywhere, then set `OfficeSetupExe` |
+| Office Deployment Tool (optional) | <https://www.microsoft.com/download/details.aspx?id=49117> | anywhere, then set `OfficeSetupExe` (only used when the build can't download the current one) |
 
 Check the ISO against the SHA256 that Microsoft shows on the download page:
 ```powershell
 Get-FileHash .\iso\Win11_26H2_English_x64.iso
 ```
-The Office tool is optional: `InstallOffice.ps1` downloads the current one during the install
-and only uses yours if that download fails.
+The Office tool is optional: the build downloads the current one into the media, and
+`InstallOffice.ps1` downloads it again during the install, so it never goes stale.
 
 ## 3. Your settings
 ```powershell
