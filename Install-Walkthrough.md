@@ -9,20 +9,26 @@ A console asks for the computer name. Type it and press Enter (it applies after 
 ![Computer name](https://raw.githubusercontent.com/ajgillis04/Windows11-Unattended/main/docs/images/name-prompt.png)
 
 ## 2. Local account
-Windows asks who's going to use the PC. There are no Microsoft account pages: type a user name,
+Windows Setup may offer to install updates first: **Update later** is fine, the build runs
+Windows Update at the end anyway. Then it asks who's going to use the PC. There are no Microsoft account pages: type a user name,
 then a password and the security questions.
 
 ![Local account](https://raw.githubusercontent.com/ajgillis04/Windows11-Unattended/main/docs/images/oobe-account.png)
 
 ## 3. App checklist
-At first logon the setup scripts start and show the app checklist. Tick what this PC needs,
-then **OK**. Everything installs from winget; apps winget doesn't have (some vendor tools) open
+At first logon the setup scripts start and show the app checklist. Tick what this PC needs
+(**Select all** and **Clear** help), then **Install**. **Skip** installs nothing. Everything installs from winget; apps winget doesn't have (some vendor tools) open
 their download page at the end.
 
 ![App checklist](https://raw.githubusercontent.com/ajgillis04/Windows11-Unattended/main/docs/images/app-checklist.png)
 
 ## 4. Hands off
-The scripts run one after another and show their progress: Wi-Fi, time zone, removing the
+Before the checklist, the first scripts have already run (Wi-Fi, time zone, removing the
+preinstalled Store apps):
+
+![First logon](https://raw.githubusercontent.com/ajgillis04/Windows11-Unattended/main/docs/images/firstlogon.png)
+
+After it, the scripts run one after another and show their progress: Wi-Fi, time zone, removing the
 preinstalled Store apps and some optional features, Start pins, your apps, default settings,
 then Windows Update.
 
